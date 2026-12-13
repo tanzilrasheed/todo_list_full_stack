@@ -1,4 +1,4 @@
-from db import get_db
+from todo_app.db import get_db
 
 import sqlite3
 
