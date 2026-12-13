@@ -92,3 +92,16 @@ def get_current_user():
         'username': g.user['username']
     }
     return {'user': user_info}, 200
+
+def login_required(view):
+    """View decorator that redirects anonymous users to the login page."""
+    from functools import wraps
+
+    @wraps(view)
+    def wrapped_view(**kwargs):
+        if g.user is None:
+            return {'error': 'Unauthorized access. Please log in.'}, 401
+
+        return view(**kwargs)
+
+    return wrapped_view
