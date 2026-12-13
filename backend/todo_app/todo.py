@@ -33,3 +33,17 @@ def create_todo():
                (task.strip(), user_id))
     db.commit()
     return {'message': 'Todo created successfully.'}, 201
+
+
+@bp.route('/<int:todo_id>', methods=['DELETE'])
+@login_required
+def delete_todo(todo_id):
+    user_id = g.user["id"]
+    db = get_db()
+
+    row_count = db.execute('DELETE FROM todo WHERE id = ? AND user_id = ?', (todo_id, user_id)).rowcount
+    if row_count == 0:
+        return {'error': 'Todo not found or you do not have permission to delete it.'}, 404
+
+    db.commit()
+    return {'message': 'Todo deleted successfully.'}, 200
