@@ -1,3 +1,15 @@
-from flask import Blueprint
+from flask import Blueprint, g
+
+from todo_app.auth import login_required
+
+from todo_app.db import get_db
 
 bp = Blueprint('todo', __name__, url_prefix='/todo')
+
+@bp.route('/', methods=['GET'])
+@login_required
+def get_todos():
+    user_id = g.user["id"]
+    db = get_db()
+    todos = db.execute('SELECT * FROM todo WHERE user_id = ?', (user_id,)).fetchall()
+    return {'todos': todos}, 200
