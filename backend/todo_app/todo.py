@@ -12,4 +12,4 @@ def get_todos():
     user_id = g.user["id"]
     db = get_db()
     todos = db.execute('SELECT * FROM todo WHERE user_id = ?', (user_id,)).fetchall()
-    return {'todos': todos}, 200
+    return {'todos': [dict(todo) for todo in todos]}, 200
