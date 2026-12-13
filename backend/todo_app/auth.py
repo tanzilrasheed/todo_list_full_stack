@@ -2,8 +2,8 @@ from todo_app.db import get_db
 
 import sqlite3
 
-from flask import Blueprint, request
-from werkzeug.security import generate_password_hash
+from flask import Blueprint, request, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 bp = Blueprint('auth', __name__, url_prefix='/auth')
 
@@ -32,3 +32,32 @@ def register():
         return {'message': 'User registered successfully.'}, 201
     except sqlite3.IntegrityError:
         return {'error': f'User {username} is already registered.'}, 409
+
+
+@bp.route('/login', methods=['POST'])
+def login():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return {'error': 'A valid JSON object is required.'}, 400
+    
+    username = data.get('username')
+    password = data.get('password')
+
+    if not isinstance(username, str) or not username.strip():
+        return {'error': 'Username is required and must be a string.'}, 400
+    if not isinstance(password, str) or not 6 <= len(password) <= 20:
+        return {'error': 'Password is required and must be a string between 6 and 20 characters.'}, 400
+
+    db = get_db()
+    user = db.execute(
+        'SELECT * FROM user WHERE username = ?', (username.strip(),)
+    ).fetchone()
+
+    if user is None:
+        return {'error': 'Incorrect username.'}, 401
+    elif not check_password_hash(user['password'], password):
+        return {'error': 'Incorrect password.'}, 401
+
+    session.clear()
+    session['user_id'] = user['id']
+    return {'message': 'Login successful.'}, 200
