@@ -1,0 +1,19 @@
+.todoContainer {
+    width: 50%;
+    margin: auto;
+    margin-top: 15px;
+    background: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.todoContainer > h1 {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+}
+
+@media (max-width: 600px) {
+    .todoContainer {
+        width: 90%;
+    }
+}
