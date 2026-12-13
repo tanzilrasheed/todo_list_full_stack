@@ -1,0 +1,36 @@
+.container {
+    background: grey;
+    height: 100vh;
+    width: 100vw;
+}
+
+.container > h1 {
+    text-align: center;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    width: 50%;
+    margin: auto;
+    margin-top: 15px;
+    background: white;
+}
+
+.form > a {
+    text-align: center;
+    margin: 15px;
+    color: blue;
+}
+
+.form > label {
+    display: flex;
+    flex-direction: column;
+    margin: 15px;
+}
+
+.form > button {
+    border-radius: 10px;
+    margin: 15px;
+    background: skyblue;
+}
