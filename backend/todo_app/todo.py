@@ -72,3 +72,16 @@ def update_todo(todo_id):
     db.commit()
     return {'message': 'Todo updated successfully.'}, 200
 
+
+@bp.route('/<int:todo_id>/complete', methods=['PATCH'])
+@login_required
+def complete_todo(todo_id):
+    user_id = g.user["id"]
+    db = get_db()
+
+    row_count = db.execute('UPDATE todo SET completed = 1 WHERE id = ? AND user_id = ?', (todo_id, user_id)).rowcount
+    if row_count == 0:
+        return {'error': 'Todo not found or you do not have permission to complete it.'}, 404
+
+    db.commit()
+    return {'message': 'Todo marked as completed successfully.'}, 200
