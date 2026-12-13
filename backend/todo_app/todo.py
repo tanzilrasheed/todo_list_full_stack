@@ -47,3 +47,28 @@ def delete_todo(todo_id):
 
     db.commit()
     return {'message': 'Todo deleted successfully.'}, 200
+
+
+@bp.route('/<int:todo_id>', methods=['PUT'])
+@login_required
+def update_todo(todo_id):
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return {'error': 'A valid JSON object is required.'}, 400
+
+    task = data.get('task')
+
+    if not isinstance(task, str) or not task.strip():
+        return {'error': 'task is required and must be a string.'}, 400
+
+    user_id = g.user["id"]
+    db = get_db()
+
+    row_count = db.execute('UPDATE todo SET task = ? WHERE id = ? AND user_id = ?',
+                           (task.strip(), todo_id, user_id)).rowcount
+    if row_count == 0:
+        return {'error': 'Todo not found or you do not have permission to update it.'}, 404
+
+    db.commit()
+    return {'message': 'Todo updated successfully.'}, 200
+
