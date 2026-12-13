@@ -29,6 +29,8 @@ def register():
         db.execute('INSERT INTO user (name, username, password) VALUES (?, ?, ?)',
                    (name.strip(), username.strip(), generate_password_hash(password)))
         db.commit()
+        session.clear()
+        session['user_id'] = db.execute('SELECT id FROM user WHERE username = ?', (username.strip(),)).fetchone()['id']
         return {'message': 'User registered successfully.'}, 201
     except sqlite3.IntegrityError:
         return {'error': f'User {username} is already registered.'}, 409
