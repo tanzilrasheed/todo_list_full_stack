@@ -63,3 +63,8 @@ def login():
     session.clear()
     session['user_id'] = user['id']
     return {'message': 'Login successful.'}, 200
+
+@bp.route('/logout', methods=['POST'])
+def logout():
+    session.clear()
+    return {'message': 'Logout successful.'}, 200
