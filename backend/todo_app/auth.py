@@ -79,3 +79,16 @@ def load_logged_in_user():
         g.user = get_db().execute(
             'SELECT * FROM user WHERE id = ?', (user_id,)
         ).fetchone()
+
+
+@bp.route('/me', methods=['GET'])
+def get_current_user():
+    if g.user is None:
+        return {'error': 'Unauthorized access. Please log in.'}, 401
+
+    user_info = {
+        'id': g.user['id'],
+        'name': g.user['name'],
+        'username': g.user['username']
+    }
+    return {'user': user_info}, 200
