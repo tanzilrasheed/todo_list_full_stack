@@ -1,0 +1,53 @@
+.container {
+    background: grey;
+    height: 100vh;
+    width: 100vw;
+    font-size: larger;
+}
+
+.container > h1 {
+    text-align: center;
+}
+
+.form {
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    width: 25%;
+    margin: auto;
+    margin-top: 15px;
+    background: white;
+}
+
+.form > a {
+    text-align: center;
+    margin: 15px;
+    color: blue;
+}
+
+.form > label {
+    display: flex;
+    flex-direction: column;
+    margin: 15px;
+}
+
+.form input {
+    border-radius: 7px;
+    margin-top: 5px;
+    padding: 5px;
+}
+
+.form > button {
+    border-radius: 10px;
+    margin: 15px;
+    background: skyblue;
+    padding: 5px;
+    font-size: large;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .form {
+        width: 70%;
+    }
+}
