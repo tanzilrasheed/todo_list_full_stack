@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 import FormField from "../../components/FormField";
 import styles from "./Signup.module.css"
@@ -11,18 +11,22 @@ const Signup = () => {
     const usernameRef = useRef("");
     const passwordRef = useRef("");
 
+    useEffect(() => {
+        (async () => {
+            try {
+                await auth.getCurrentUser();
+                navigate("/");
+            } catch(err) {}
+        })()
+    }, [])
+
     async function handleSubmit(e) {
         e.preventDefault()  
-        console.log("signing up")
         try {
             await auth.signup(nameRef.current, usernameRef.current, passwordRef.current)
             navigate("/")
         } catch(err) {
-            if (err.status === 409) {
-                alert("user already exist")
-            } else {
-                alert("something went wrong")
-            }
+            alert(err.response.data.error);
         }
     }
     return (
