@@ -29,10 +29,10 @@ def create_todo():
 
     user_id = g.user["id"]
     db = get_db()
-    db.execute('INSERT INTO todo (task, user_id) VALUES (?, ?)',
-               (task.strip(), user_id))
+    todo_id = db.execute('INSERT INTO todo (task, user_id) VALUES (?, ?)',
+               (task.strip(), user_id)).lastrowid
     db.commit()
-    return {'message': 'Todo created successfully.'}, 201
+    return {'message': 'Todo created successfully.', 'id': todo_id}, 201
 
 
 @bp.route('/<int:todo_id>', methods=['DELETE'])
