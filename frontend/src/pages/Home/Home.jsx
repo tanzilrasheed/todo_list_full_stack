@@ -43,7 +43,7 @@ const Home = () => {
             <p>Hi {userObj.name}, welcome back</p>
             <button onClick={handleLogout} >Logout</button>
         </nav>
-        <TodoContainer />
+        <TodoContainer user_id={userObj.id} />
         </>
     )
 }
