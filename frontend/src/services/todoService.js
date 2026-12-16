@@ -5,7 +5,7 @@ export const todo = {
 
     addTodo: (task) => api.post('/todo/', { task }),
 
-    updateTodo: (task) => api.put(`/todo/${id}`, { task }),
+    updateTodo: (task, id) => api.put(`/todo/${id}`, { task }),
 
     deleteTodo: (id) => api.delete(`/todo/${id}`),
 
