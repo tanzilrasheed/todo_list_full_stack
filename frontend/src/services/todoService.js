@@ -9,5 +9,5 @@ export const todo = {
 
     deleteTodo: (id) => api.delete(`/todo/${id}`),
 
-    completeTodo: (id) => api.put(`/todo/${id}/complete`),
+    completeTodo: (id) => api.patch(`/todo/${id}/complete`),
 };
