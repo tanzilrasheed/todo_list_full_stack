@@ -2,7 +2,7 @@ import { useState } from 'react';
 import styles from './TodoItem.module.css';
 import { todo } from '../../services/todoService';
 
-const TodoItem = ({ task, isComplete:complete, id }) => {
+const TodoItem = ({ task, isComplete:complete, id, todos, setTodos }) => {
     const [isComplete, setComplete] = useState(complete);
     const [todoTask, setTodoTask] = useState(task);
     const handleCheckboxChange = () => {
@@ -26,6 +26,16 @@ const TodoItem = ({ task, isComplete:complete, id }) => {
         }
     }
 
+    const handleDelete = async () => {
+        try {
+            await todo.deleteTodo(id)
+            const updatedTodos = todos.filter((taskObj) => taskObj.id !== id)
+            setTodos([...updatedTodos]);
+        } catch(err) {
+            alert("something went wrong while deleting");
+        }
+    }
+
     return (
         <li className={styles.li}>
             <label htmlFor={`checkbox${id}`}>
@@ -35,7 +45,7 @@ const TodoItem = ({ task, isComplete:complete, id }) => {
                 </span>
             </label>
             <div>
-                <button>Delete</button>
+                <button onClick={handleDelete}>Delete</button>
                 <button onClick={handleEdit}>Edit</button>
             </div>
         </li>
