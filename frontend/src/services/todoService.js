@@ -3,7 +3,7 @@ import { api } from "../adapter/api";
 export const todo = {
     getTodos: () => api.get('/todo/'),
 
-    addTodo: (task) => api.post('/todo', { task }),
+    addTodo: (task) => api.post('/todo/', { task }),
 
     updateTodo: (task) => api.put(`/todo/${id}`, { task }),
 
