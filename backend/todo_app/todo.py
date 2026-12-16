@@ -78,10 +78,26 @@ def update_todo(todo_id):
 def complete_todo(todo_id):
     user_id = g.user["id"]
     db = get_db()
-
-    row_count = db.execute('UPDATE todo SET completed = 1 WHERE id = ? AND user_id = ?', (todo_id, user_id)).rowcount
-    if row_count == 0:
+    
+    todo = db.execute(
+        'SELECT completed FROM todo WHERE id = ? AND user_id = ?', 
+        (todo_id, user_id)
+    ).fetchone()
+    
+    # 1. Check if the todo exists before accessing its columns
+    if todo is None:
         return {'error': 'Todo not found or you do not have permission to complete it.'}, 404
 
+    # 2. Use bracket notation instead of dot notation
+    new_status = not todo['completed']
+    
+    db.execute(
+        'UPDATE todo SET completed = ? WHERE id = ? AND user_id = ?', 
+        (new_status, todo_id, user_id)
+    )
     db.commit()
-    return {'message': 'Todo marked as completed successfully.'}, 200
+    
+    return {
+        'message': 'Todo status updated successfully.',
+        'completed': new_status
+    }, 200
