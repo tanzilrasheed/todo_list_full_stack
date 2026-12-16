@@ -4,6 +4,7 @@ import { todo } from '../../services/todoService';
 
 const TodoItem = ({ task, isComplete:complete, id }) => {
     const [isComplete, setComplete] = useState(complete);
+    const [todoTask, setTodoTask] = useState(task);
     const handleCheckboxChange = () => {
         (async () => {
             try {
@@ -14,17 +15,28 @@ const TodoItem = ({ task, isComplete:complete, id }) => {
             }
         })()
     }
+
+    const handleEdit = async () => {
+        const editedTask = prompt("edit here", todoTask);
+        try {
+            await todo.updateTodo(editedTask, id);
+            setTodoTask(editedTask);
+        } catch(err) {
+            alert("something went wrong while editing")
+        }
+    }
+
     return (
         <li className={styles.li}>
             <label htmlFor={`checkbox${id}`}>
                 <input type="checkbox" checked={isComplete} id={`checkbox${id}`} onChange={handleCheckboxChange} />
                 <span>
-                    {task}
+                    {todoTask}
                 </span>
             </label>
             <div>
                 <button>Delete</button>
-                <button>Edit</button>
+                <button onClick={handleEdit}>Edit</button>
             </div>
         </li>
     );
