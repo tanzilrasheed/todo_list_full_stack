@@ -36,6 +36,8 @@ const TodoContainer = ({ user_id }) => {
                                 isComplete={todoObj.completed} 
                                 key={todoObj.id} 
                                 id={todoObj.id}
+                                todos={todos}
+                                setTodos={setTodos}
                             />
                         ))
                     ): (
